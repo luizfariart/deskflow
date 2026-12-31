@@ -55,11 +55,11 @@ struct Configuracao: Codable {
             comandoLayout: "",
             localID: "air",
             posicoes: [
-                "imac": Posicao(x: 130, y: 210),
-                "patrick": Posicao(x: 330, y: 210),
-                "air": Posicao(x: 530, y: 210),
-                "neo": Posicao(x: 730, y: 210),
-                "air-externa": Posicao(x: 630, y: 210),
+                "imac": Posicao(x: 0.12, y: 0.5),
+                "patrick": Posicao(x: 0.32, y: 0.5),
+                "air": Posicao(x: 0.52, y: 0.5),
+                "neo": Posicao(x: 0.88, y: 0.5),
+                "air-externa": Posicao(x: 0.68, y: 0.5),
             ]
         )
     }

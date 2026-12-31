@@ -100,7 +100,7 @@ final class ModeloApp: ObservableObject {
         if let p = config.posicoes[id] {
             return CGPoint(x: p.x, y: p.y)
         }
-        return CGPoint(x: 450, y: 210)
+        return CGPoint(x: 0.5, y: 0.5)
     }
 
     func mover(_ id: String, para ponto: CGPoint) {

@@ -1,6 +1,6 @@
 import SwiftUI
 
-// MARK: - Geral
+// MARK: - Geral (tela inicial)
 
 struct GeralView: View {
     @ObservedObject var modelo: ModeloApp
@@ -11,10 +11,12 @@ struct GeralView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                Text("Geral")
+                Text("DeskFlow Faria")
                     .font(.largeTitle.bold())
+                Text("Mouse e teclado do MacBook Air controlando os 4 Macs. Arranje as telas abaixo e salve a ordem.")
+                    .foregroundStyle(.secondary)
 
-                // Resumo
+                // Resumo compacto
                 HStack(spacing: 16) {
                     ResumoCard(titulo: "Máquinas online", valor: "\(onlineCount)/\(modelo.config.maquinas.count)",
                                icone: "wifi", cor: onlineCount == modelo.config.maquinas.count ? .green : .orange)
@@ -23,6 +25,9 @@ struct GeralView: View {
                     ResumoCard(titulo: "Servidor", valor: modelo.config.maquinas.first { $0.id == modelo.config.servidorID }?.nome ?? "—",
                                icone: "server.rack", cor: .accentColor)
                 }
+
+                // Editor visual de layout (o coração da tela inicial)
+                LayoutEditorView(modelo: modelo)
 
                 // Ações rápidas
                 GroupBox("Ações rápidas") {
@@ -36,12 +41,6 @@ struct GeralView: View {
                         }
                     }
                     .padding(4)
-                }
-
-                // Cadeia visual
-                GroupBox("Ordem das telas") {
-                    CadeiaVisual(modelo: modelo)
-                        .padding(4)
                 }
 
                 if let msg = modelo.mensagem {
@@ -72,39 +71,6 @@ struct ResumoCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
         .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 10))
-    }
-}
-
-struct CadeiaVisual: View {
-    @ObservedObject var modelo: ModeloApp
-
-    var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 0) {
-                ForEach(Array(modelo.config.maquinas.enumerated()), id: \.element.id) { idx, m in
-                    let estado = modelo.estados[m.id] ?? EstadoMaquina(id: m.id)
-                    VStack(spacing: 6) {
-                        Circle()
-                            .fill(estado.online ? Color.green : Color.gray)
-                            .frame(width: 10, height: 10)
-                        Text(m.nome).font(.headline)
-                        Text(m.id == modelo.config.servidorID ? "Servidor" : "Cliente")
-                            .font(.caption).foregroundStyle(.secondary)
-                    }
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 10))
-                    .overlay(RoundedRectangle(cornerRadius: 10)
-                        .stroke(m.id == modelo.config.servidorID ? Color.accentColor : Color.clear, lineWidth: 2))
-                    if idx < modelo.config.maquinas.count - 1 {
-                        Image(systemName: "arrow.right")
-                            .foregroundStyle(.secondary)
-                            .padding(.horizontal, 6)
-                    }
-                }
-            }
-            .padding(.vertical, 4)
-        }
     }
 }
 
@@ -180,10 +146,10 @@ struct LayoutView: View {
             VStack(alignment: .leading, spacing: 20) {
                 Text("Layout de telas")
                     .font(.largeTitle.bold())
-                Text("Arranje as telas como no Ajustes → Telas do macOS. A ordem da esquerda para a direita define a cadeia do Deskflow.")
+                Text("Definição das telas e controle do displayplacer.")
                     .foregroundStyle(.secondary)
 
-                LayoutEditorView(modelo: modelo)
+                ListaResolucoes(modelo: modelo)
 
                 GroupBox("Tela externa do Air") {
                     VStack(alignment: .leading, spacing: 12) {
