@@ -1,0 +1,39 @@
+{
+  "" : {
+    "diagnostics" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/DeskflowSCA-primary.dia",
+    "emit-module-dependencies" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/DeskflowSCA-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/DeskflowSCA-primary-emit-module.dia",
+    "pch" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/DeskflowSCA-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/DeskflowSCA-primary.swiftdeps"
+  },
+  "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/Sources/DeskflowSCA/DeskflowSCA.swift" : {
+    "const-values" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/DeskflowSCA.swiftconstvalues",
+    "dependencies" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/DeskflowSCA.d",
+    "diagnostics" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/DeskflowSCA.dia",
+    "index-unit-output-path" : "/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/DeskflowSCA.o",
+    "llvm-bc" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/DeskflowSCA.bc",
+    "object" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/DeskflowSCA.o",
+    "swift-dependencies" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/DeskflowSCA.swiftdeps",
+    "swiftmodule" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/DeskflowSCA~partial.swiftmodule"
+  },
+  "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/Sources/DeskflowSCA/Modelo.swift" : {
+    "const-values" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/Modelo.swiftconstvalues",
+    "dependencies" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/Modelo.d",
+    "diagnostics" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/Modelo.dia",
+    "index-unit-output-path" : "/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/Modelo.o",
+    "llvm-bc" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/Modelo.bc",
+    "object" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/Modelo.o",
+    "swift-dependencies" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/Modelo.swiftdeps",
+    "swiftmodule" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/Modelo~partial.swiftmodule"
+  },
+  "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/Sources/DeskflowSCA/ServicoSSH.swift" : {
+    "const-values" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/ServicoSSH.swiftconstvalues",
+    "dependencies" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/ServicoSSH.d",
+    "diagnostics" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/ServicoSSH.dia",
+    "index-unit-output-path" : "/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/ServicoSSH.o",
+    "llvm-bc" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/ServicoSSH.bc",
+    "object" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/ServicoSSH.o",
+    "swift-dependencies" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/ServicoSSH.swiftdeps",
+    "swiftmodule" : "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/.build/out/Intermediates.noindex/DeskflowSCA.build/Debug/DeskflowSCA-p.build/Objects-normal/arm64/ServicoSSH~partial.swiftmodule"
+  }
+}

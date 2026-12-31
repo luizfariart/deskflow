@@ -1,0 +1,144 @@
+{
+  "source": "/Users/luizfaria/projects/deskflow/apps/macos/DeskflowSCA/Sources/DeskflowSCA/DeskflowSCA.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Deskflow SCA",
+        "location": {
+          "startingColumn": 21,
+          "startingLine": 7
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deskflow SCA",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 80
+        }
+      },
+      {
+        "comment": "",
+        "key": "Mouse e teclado do MacBook Air controlando os 4 Macs, na ordem física das telas.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 82
+        }
+      },
+      {
+        "comment": "",
+        "key": "Permissões",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 102
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cada Mac precisa do Deskflow em Ajustes → Privacidade e Segurança → Acessibilidade (e Monitoramento de Entrada, se pedir). O botão abre o painel na máquina certa.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 104
+        }
+      },
+      {
+        "comment": "",
+        "key": "Servidor: %@",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 98
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verificar status",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 93
+        }
+      },
+      {
+        "comment": "",
+        "key": "Restaurar layout do Air",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 95
+        }
+      },
+      {
+        "comment": "",
+        "key": "Recapturar layout atual",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 96
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ordem das telas (esquerda → direita)",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 118
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ · %@ · macOS %@ · %lld GB",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 158
+        }
+      },
+      {
+        "comment": "",
+        "key": "Deskflow %@ · %@",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 160
+        }
+      },
+      {
+        "comment": "",
+        "key": "SERVIDOR",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 152
+        }
+      },
+      {
+        "comment": "",
+        "key": "CLIENTE",
+        "location": {
+          "startingColumn": 48,
+          "startingLine": 152
+        }
+      },
+      {
+        "comment": "",
+        "key": "Desligar",
+        "location": {
+          "startingColumn": 49,
+          "startingLine": 164
+        }
+      },
+      {
+        "comment": "",
+        "key": "Ligar",
+        "location": {
+          "startingColumn": 62,
+          "startingLine": 164
+        }
+      },
+      {
+        "comment": "",
+        "key": "Acessibilidade",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 167
+        }
+      }
+    ]
+  },
+  "version": 1
+}
