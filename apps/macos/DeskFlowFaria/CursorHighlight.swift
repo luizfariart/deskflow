@@ -4,21 +4,15 @@ import CoreGraphics
 var delegateGlobal: AppDelegate?
 
 func tapCallback(proxy: CGEventTapProxy, type: CGEventType, event: CGEvent, refcon: UnsafeMutableRawPointer?) -> Unmanaged<CGEvent>? {
-    switch type {
-    case .keyDown, .keyUp:
+    if type == .keyDown || type == .keyUp {
         let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
-        // Ctrl esquerdo (59) e direito (62): mostra o anel enquanto segurar.
+        // Ctrl esquerdo (59) e direito (62): mostra o anel só enquanto segurar.
         if keyCode == 59 || keyCode == 62 {
             DispatchQueue.main.async {
                 if type == .keyDown { delegateGlobal?.showRing() }
                 else { delegateGlobal?.hideRing() }
             }
         }
-    case .mouseMoved, .leftMouseDown, .rightMouseDown, .otherMouseDown:
-        // Mexeu no mouse/trackpad local: mostra o anel (some após 2s parado).
-        DispatchQueue.main.async { delegateGlobal?.showRingTemporario() }
-    default:
-        break
     }
     return Unmanaged.passUnretained(event)
 }
@@ -28,7 +22,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var runLoopSource: CFRunLoopSource?
     var ringWindow: NSWindow?
     var timer: Timer?
-    var hideTimer: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
@@ -38,10 +31,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func startTap() {
         let mask: CGEventMask = (1 << CGEventType.keyDown.rawValue)
             | (1 << CGEventType.keyUp.rawValue)
-            | (1 << CGEventType.mouseMoved.rawValue)
-            | (1 << CGEventType.leftMouseDown.rawValue)
-            | (1 << CGEventType.rightMouseDown.rawValue)
-            | (1 << CGEventType.otherMouseDown.rawValue)
         guard let tap = CGEvent.tapCreate(
             tap: .cghidEventTap,
             place: .headInsertEventTap,
@@ -83,21 +72,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         startFollowing()
     }
 
-    /// Mostra o anel por 2 segundos (movimento local do mouse/trackpad).
-    func showRingTemporario() {
-        showRing()
-        hideTimer?.invalidate()
-        hideTimer = Timer.scheduledTimer(withTimeInterval: 2.0, repeats: false) { [weak self] _ in
-            self?.hideRing()
-        }
-    }
-
     func hideRing() {
         ringWindow?.orderOut(nil)
         timer?.invalidate()
         timer = nil
-        hideTimer?.invalidate()
-        hideTimer = nil
     }
 
     func startFollowing() {
