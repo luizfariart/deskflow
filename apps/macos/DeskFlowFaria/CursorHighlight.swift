@@ -4,15 +4,29 @@ import CoreGraphics
 var delegateGlobal: AppDelegate?
 
 func tapCallback(proxy: CGEventTapProxy, type: CGEventType, event: CGEvent, refcon: UnsafeMutableRawPointer?) -> Unmanaged<CGEvent>? {
-    if type == .keyDown || type == .keyUp {
+    switch type {
+    case .flagsChanged:
+        // Ctrl chega como mudança de flag (principalmente via Deskflow).
+        let flags = event.flags
+        let ctrlDown = flags.contains(.maskControl)
+        DispatchQueue.main.async {
+            if ctrlDown { delegateGlobal?.showRing() }
+            else { delegateGlobal?.hideRing() }
+        }
+    case .keyDown, .keyUp:
         let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
-        // Ctrl esquerdo (59) e direito (62): mostra o anel só enquanto segurar.
+        // Ctrl esquerdo (59) e direito (62) — fallback.
         if keyCode == 59 || keyCode == 62 {
             DispatchQueue.main.async {
                 if type == .keyDown { delegateGlobal?.showRing() }
                 else { delegateGlobal?.hideRing() }
             }
         }
+    case .tapDisabledByTimeout:
+        // O sistema desabilitou o tap: reativa.
+        DispatchQueue.main.async { delegateGlobal?.reativarTap() }
+    default:
+        break
     }
     return Unmanaged.passUnretained(event)
 }
@@ -31,6 +45,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func startTap() {
         let mask: CGEventMask = (1 << CGEventType.keyDown.rawValue)
             | (1 << CGEventType.keyUp.rawValue)
+            | (1 << CGEventType.flagsChanged.rawValue)
+            | (1 << CGEventType.tapDisabledByTimeout.rawValue)
         guard let tap = CGEvent.tapCreate(
             tap: .cghidEventTap,
             place: .headInsertEventTap,
@@ -47,6 +63,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         self.runLoopSource = source
         CFRunLoopAddSource(CFRunLoopGetCurrent(), source, .defaultMode)
         CGEvent.tapEnable(tap: tap, enable: true)
+    }
+
+    func reativarTap() {
+        if let tap {
+            CGEvent.tapEnable(tap: tap, enable: true)
+        }
     }
 
     func showRing() {
