@@ -27,6 +27,8 @@ struct Configuracao: Codable {
     var servidorID: String
     var porta: Int
     var comandoLayout: String  // última linha de `displayplacer list` no Air
+    var localID: String        // id da máquina onde este app está rodando
+    var posicoes: [String: Posicao]  // posições no editor de layout (canvas 900x420)
 
     static var padrao: Configuracao {
         Configuracao(
@@ -50,7 +52,15 @@ struct Configuracao: Codable {
             ],
             servidorID: "air",
             porta: 24800,
-            comandoLayout: ""
+            comandoLayout: "",
+            localID: "air",
+            posicoes: [
+                "imac": Posicao(x: 130, y: 210),
+                "patrick": Posicao(x: 330, y: 210),
+                "air": Posicao(x: 530, y: 210),
+                "neo": Posicao(x: 730, y: 210),
+                "air-externa": Posicao(x: 630, y: 210),
+            ]
         )
     }
 

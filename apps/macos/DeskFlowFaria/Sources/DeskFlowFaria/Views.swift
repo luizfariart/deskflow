@@ -180,8 +180,10 @@ struct LayoutView: View {
             VStack(alignment: .leading, spacing: 20) {
                 Text("Layout de telas")
                     .font(.largeTitle.bold())
-                Text("O displayplacer trava a posição da tela externa do MacBook Air. Se a ordem bagunçar, restaure com um clique.")
+                Text("Arranje as telas como no Ajustes → Telas do macOS. A ordem da esquerda para a direita define a cadeia do Deskflow.")
                     .foregroundStyle(.secondary)
+
+                LayoutEditorView(modelo: modelo)
 
                 GroupBox("Tela externa do Air") {
                     VStack(alignment: .leading, spacing: 12) {
@@ -201,11 +203,6 @@ struct LayoutView: View {
                         }
                     }
                     .padding(4)
-                }
-
-                GroupBox("Ordem das telas") {
-                    CadeiaVisual(modelo: modelo)
-                        .padding(4)
                 }
 
                 if let msg = modelo.mensagem {

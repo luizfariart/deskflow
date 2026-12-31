@@ -4,14 +4,14 @@ import PackageDescription
 let v5: [SwiftSetting] = [.swiftLanguageMode(.v5)]
 
 let package = Package(
-    name: "DeskflowSCA",
+    name: "DeskFlowFaria",
     defaultLocalization: "pt",
     // macOS 13: o iMac está no Ventura. Nada de APIs 14+ sem checagem de disponibilidade.
     platforms: [.macOS(.v13)],
     products: [
-        .executable(name: "DeskflowSCA", targets: ["DeskflowSCA"]),
+        .executable(name: "DeskFlowFaria", targets: ["DeskFlowFaria"]),
     ],
     targets: [
-        .executableTarget(name: "DeskflowSCA", swiftSettings: v5),
+        .executableTarget(name: "DeskFlowFaria", swiftSettings: v5),
     ]
 )
