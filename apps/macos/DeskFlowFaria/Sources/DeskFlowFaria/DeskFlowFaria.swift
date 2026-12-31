@@ -94,6 +94,18 @@ final class ModeloApp: ObservableObject {
         ServicoSSH.abrirAcessibilidade(host: m.id)
     }
 
+    /// Aplica um layout de teclado numa ou em várias máquinas.
+    func aplicarLayout(_ layout: LayoutTeclado, em maquinas: [Maquina]) {
+        for m in maquinas {
+            if m.id == config.localID {
+                ServicoLocal.aplicarLayout(layout)
+            } else {
+                ServicoSSH.aplicarLayout(host: m.id, layout: layout)
+            }
+        }
+        mensagem = "Layout “\(layout.nome)” aplicado em \(maquinas.count) Mac(s)."
+    }
+
     // MARK: - Editor de layout
 
     func posicao(de id: String) -> CGPoint {
@@ -152,6 +164,7 @@ enum Secao: String, CaseIterable, Identifiable {
     case geral = "Geral"
     case maquinas = "Máquinas"
     case layout = "Layout de telas"
+    case teclado = "Teclado"
     case permissoes = "Permissões"
 
     var id: String { rawValue }
@@ -161,6 +174,7 @@ enum Secao: String, CaseIterable, Identifiable {
         case .geral: return "gearshape"
         case .maquinas: return "desktopcomputer"
         case .layout: return "rectangle.3.group"
+        case .teclado: return "keyboard"
         case .permissoes: return "lock.shield"
         }
     }
@@ -183,6 +197,7 @@ struct ContentView: View {
                 case .geral: GeralView(modelo: modelo)
                 case .maquinas: MaquinasView(modelo: modelo)
                 case .layout: LayoutView(modelo: modelo)
+                case .teclado: TecladoView(modelo: modelo)
                 case .permissoes: PermissoesView(modelo: modelo)
                 }
             }

@@ -59,4 +59,12 @@ enum ServicoSSH {
         _ = executar(host: host,
                       comando: "open \"x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility\" 2>/dev/null; true")
     }
+
+    /// Aplica um layout de teclado na máquina remota (habilita + ativa).
+    static func aplicarLayout(host: String, layout: LayoutTeclado) {
+        _ = executar(host: host, comando: """
+            defaults write com.apple.HIToolbox AppleEnabledInputSources -array-add "{ InputSourceKind = \\"Keyboard Layout\\"; \\"KeyboardLayout ID\\" = \(layout.layoutID); \\"KeyboardLayout Name\\" = \\"\(layout.nome)\\"; }" 2>/dev/null; \
+            defaults write com.apple.HIToolbox AppleCurrentKeyboardLayoutInputSourceID -string "\(layout.id)" 2>/dev/null; true
+            """)
+    }
 }

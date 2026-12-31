@@ -95,4 +95,23 @@ enum ServicoLocal {
         let texto = String(data: pipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
         return texto.split(separator: "\n").last.map(String.init)
     }
+
+    /// Aplica um layout de teclado localmente (habilita + ativa).
+    static func aplicarLayout(_ layout: LayoutTeclado) {
+        let proc = Process()
+        proc.executableURL = URL(fileURLWithPath: "/usr/bin/defaults")
+        proc.arguments = [
+            "write", "com.apple.HIToolbox", "AppleEnabledInputSources",
+            "-array-add",
+            "{ InputSourceKind = \"Keyboard Layout\"; \"KeyboardLayout ID\" = \(layout.layoutID); \"KeyboardLayout Name\" = \"\(layout.nome)\"; }",
+        ]
+        try? proc.run()
+        proc.waitUntilExit()
+        let set = Process()
+        set.executableURL = URL(fileURLWithPath: "/usr/bin/defaults")
+        set.arguments = ["write", "com.apple.HIToolbox", "AppleCurrentKeyboardLayoutInputSourceID",
+                        "-string", layout.id]
+        try? set.run()
+        set.waitUntilExit()
+    }
 }
