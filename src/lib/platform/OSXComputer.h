@@ -268,6 +268,9 @@ private:
   EventQueueTimer *m_clipboardTimer;
 
   EventQueueTimer *m_axTimer;
+  // Falhas consecutivas de AXIsProcessTrusted (prompt de senha / tela de login
+  // pode derrubar a confiança momentaneamente). Só encerra após várias falhas.
+  int m_axFailures = 0;
 
   // window object that gets user input events when the server
   // has focus.

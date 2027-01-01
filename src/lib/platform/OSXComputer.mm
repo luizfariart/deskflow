@@ -1518,7 +1518,25 @@ void OSXComputer::handleConfirmSleep(const Event &event)
 bool OSXComputer::checkAXPermissions()
 {
   if (AXIsProcessTrusted()) {
+    if (m_axFailures > 0) {
+      LOG_INFO("accessibility trust restored after %d failed check(s)", m_axFailures);
+      m_axFailures = 0;
+      // A confiança voltou: garante que o event tap esteja ativo de novo.
+      if (m_eventTapPort) {
+        CGEventTapEnable(m_eventTapPort, true);
+      }
+    }
     return true;
+  }
+  // Quando o sistema mostra uma janela de senha (tela de login / bloqueio),
+  // o event tap é desabilitado por timeout e AXIsProcessTrusted() pode falhar
+  // momentaneamente. Não encerrar de imediato: só após 5 falhas seguidas
+  // (~5s, pois o timer roda a cada 1s) — senão o Deskflow morre a cada
+  // prompt de senha e o mouse/teclado compartilhado para de funcionar.
+  ++m_axFailures;
+  LOG_WARN("accessibility check failed (%d/5) — keeping process alive", m_axFailures);
+  if (m_axFailures < 5) {
+    return false;
   }
   LOG_CRIT("process is not trusted anymore, quitting");
   disable();
@@ -1656,17 +1674,15 @@ bool OSXComputer::HotKeyItem::operator<(const HotKeyItem &x) const
 CGEventRef
 OSXComputer::handleCGInputEventSecondary(CGEventTapProxy proxy, CGEventType type, CGEventRef event, void *refcon)
 {
-  // this fix is really screwing with the correct show/hide behavior. it
-  // should be tested better before reintroducing.
-  return event;
-
   OSXComputer *computer = (OSXComputer *)refcon;
+  // No cliente, o cursor fica oculto (hideCursor em enable()). Se o usuário
+  // move o mouse localmente para fora do centro (onde o cursor é "parqueado"
+  // quando o controle está no servidor), mostra o cursor de novo — senão o
+  // mouse "some" e não dá para usar a máquina localmente.
   if (computer->m_cursorHidden && type == kCGEventMouseMoved) {
-
     CGPoint pos = CGEventGetLocation(event);
     if (pos.x != computer->m_xCenter || pos.y != computer->m_yCenter) {
-
-      LOG_DEBUG("show cursor on secondary, type=%d pos=%d,%d", type, pos.x, pos.y);
+      LOG_DEBUG("show cursor on secondary, type=%d pos=%d,%d", type, (int)pos.x, (int)pos.y);
       computer->showCursor();
     }
   }
@@ -1709,8 +1725,10 @@ CGEventRef OSXComputer::handleCGInputEvent(CGEventTapProxy proxy, CGEventType ty
     computer->onKey(event);
     break;
   case kCGEventTapDisabledByTimeout:
-    // Re-enable our event-tap if we still have accessibility permissions
-    if (computer->checkAXPermissions()) {
+    // Reativa o event tap imediatamente. A confiança AX é verificada pelo
+    // timer de 1s (checkAXPermissions), que só encerra após 5 falhas
+    // seguidas — assim um prompt de senha não deixa o tap morto.
+    if (computer->m_eventTapPort) {
       CGEventTapEnable(computer->m_eventTapPort, true);
       LOG_INFO("quartz event tap was disabled by timeout, re-enabling");
     }

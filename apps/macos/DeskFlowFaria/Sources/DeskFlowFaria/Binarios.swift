@@ -49,6 +49,8 @@ enum ServicoLocal {
     }
 
     static func ligar(modo: String) {
+        // Evita segunda instância: o deskflow-core avisa "already running" e sai.
+        if rodando() { return }
         guard let bin = Binarios.deskflow else { return }
         let proc = Process()
         proc.executableURL = URL(fileURLWithPath: "/bin/sh")
