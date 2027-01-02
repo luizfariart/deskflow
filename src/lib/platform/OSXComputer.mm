@@ -651,9 +651,25 @@ void OSXComputer::showCursor()
 
   CFRelease(propertyString);
 
-  CGError error = CGDisplayShowCursor(m_displayID);
-  if (error != kCGErrorSuccess) {
-    LOG_ERR("failed to show cursor, error=%d", error);
+  // CGDisplayShowCursor só afeta a tela indicada: com 2 telas (interna + externa),
+  // mostrar só na principal deixava o cursor congelado invisível na externa.
+  CGDisplayCount displayCount = 0;
+  if (CGGetActiveDisplayList(0, nullptr, &displayCount) == CGDisplayNoErr && displayCount > 0) {
+    CGDirectDisplayID *displays = new CGDirectDisplayID[displayCount];
+    if (displays != nullptr && CGGetActiveDisplayList(displayCount, displays, &displayCount) == CGDisplayNoErr) {
+      for (CGDisplayCount i = 0; i < displayCount; ++i) {
+        CGError error = CGDisplayShowCursor(displays[i]);
+        if (error != kCGErrorSuccess) {
+          LOG_ERR("failed to show cursor on display %u, error=%d", displays[i], error);
+        }
+      }
+    }
+    delete[] displays;
+  } else {
+    CGError error = CGDisplayShowCursor(m_displayID);
+    if (error != kCGErrorSuccess) {
+      LOG_ERR("failed to show cursor, error=%d", error);
+    }
   }
 
   // appears to fix "mouse randomly not showing" bug
@@ -674,9 +690,25 @@ void OSXComputer::hideCursor()
 
   CFRelease(propertyString);
 
-  CGError error = CGDisplayHideCursor(m_displayID);
-  if (error != kCGErrorSuccess) {
-    LOG_ERR("failed to hide cursor, error=%d", error);
+  // CGDisplayHideCursor só afeta a tela indicada: com 2 telas (interna + externa),
+  // esconder só na principal deixava o cursor congelado visível na externa.
+  CGDisplayCount displayCount = 0;
+  if (CGGetActiveDisplayList(0, nullptr, &displayCount) == CGDisplayNoErr && displayCount > 0) {
+    CGDirectDisplayID *displays = new CGDirectDisplayID[displayCount];
+    if (displays != nullptr && CGGetActiveDisplayList(displayCount, displays, &displayCount) == CGDisplayNoErr) {
+      for (CGDisplayCount i = 0; i < displayCount; ++i) {
+        CGError error = CGDisplayHideCursor(displays[i]);
+        if (error != kCGErrorSuccess) {
+          LOG_ERR("failed to hide cursor on display %u, error=%d", displays[i], error);
+        }
+      }
+    }
+    delete[] displays;
+  } else {
+    CGError error = CGDisplayHideCursor(m_displayID);
+    if (error != kCGErrorSuccess) {
+      LOG_ERR("failed to hide cursor, error=%d", error);
+    }
   }
 
   // appears to fix "mouse randomly not hiding" bug
