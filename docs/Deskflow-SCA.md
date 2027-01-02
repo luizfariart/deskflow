@@ -29,6 +29,17 @@
 - Backups do binário antigo: `deskflow-core.bak` em cada app.
 - Validação: travar a tela do Air → core sobreviveu (mesmo PID); matar o core no neo → vigia reiniciou em ~30s; os 3 clientes conectam ao servidor do Air.
 
+## Ponteiro duplicado (01/01/2027)
+
+**Sintoma:** ao sair do Air, o cursor congelado ficava visível na tela externa — ponteiro duplicado no Air, Patrick e Neo.
+
+**Causa:** `hideCursor()`/`showCursor()` em `src/lib/platform/OSXComputer.mm` só chamavam `CGDisplayHideCursor`/`CGDisplayShowCursor` em `m_displayID` (tela principal). Com a externa em `(1470,0)`, esconder só na principal não escondia o cursor na externa.
+
+**Correção (commit `9f072cb`):** iterar todas as telas ativas via `CGGetActiveDisplayList` nas duas funções. Recompilado arm64 (`build-arm64`) e instalado no Air; cadeia `air → patrick → imac → patrick → air` validada.
+
+**Pendente:** recompilar x86_64 (Patrick) e 1.22 (iMac) com o mesmo fix.
+
 ## Pendente
 - [ ] Confirmar visualmente o cursor do iMac ao mover o mouse localmente.
 - [ ] Push do commit `965a7d1` para o GitHub (fork `luizfariart/deskflow`).
+- [ ] Recompilar Patrick (x86_64) e iMac (1.22.0) com o fix de cursor multi-tela (`9f072cb`).
